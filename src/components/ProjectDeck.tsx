@@ -111,13 +111,18 @@ export function ProjectDeck({ selectedProject, onSelectProject, onScrollToY }: P
     track.style.transform = `translate3d(${translateX.toFixed(1)}px, 0, 0)`;
 
     cards.forEach((el, i) => {
+      const isMobile = window.innerWidth < 768;
       const delta = i - centerFloat;
       const focus = Math.exp(-(delta * delta) * 1.45);
-      const fanAngle = Math.max(-13, Math.min(13, delta * -6.0));
-      const rotY = Math.max(-18, Math.min(18, delta * -8.5));
+      const fanAngle = isMobile
+        ? Math.max(-7, Math.min(7, delta * -3.5))
+        : Math.max(-13, Math.min(13, delta * -6.0));
+      const rotY = isMobile
+        ? Math.max(-8, Math.min(8, delta * -4))
+        : Math.max(-18, Math.min(18, delta * -8.5));
       const bend = bendTargetsRef.current.get(i) || { rx: 0, ry: 0 };
-      const y = -18 * focus;
-      const z = 130 * focus - Math.abs(delta) * 96;
+      const y = (isMobile ? -10 : -18) * focus;
+      const z = (isMobile ? 70 : 130) * focus - Math.abs(delta) * (isMobile ? 55 : 96);
       const scale = 0.93 + 0.09 * focus;
 
       el.style.transform = `translate3d(0, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${bend.rx.toFixed(2)}deg) rotateY(${(rotY + bend.ry).toFixed(2)}deg) rotateZ(${fanAngle.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
@@ -178,9 +183,12 @@ export function ProjectDeck({ selectedProject, onSelectProject, onScrollToY }: P
         id: 'project-deck',
         trigger: section,
         start: 'top top',
-        end: () => `+=${Math.max(4400, PROJECTS.length * computeStride() * 2.25)}`,
+        end: () =>
+          window.innerWidth < 768
+            ? `+=${Math.max(2400, PROJECTS.length * computeStride() * 1.2)}`
+            : `+=${Math.max(4400, PROJECTS.length * computeStride() * 2.25)}`,
         pin: true,
-        scrub: 1.4,
+        scrub: window.innerWidth < 768 ? 0.85 : 1.4,
         anticipatePin: 1,
         invalidateOnRefresh: true,
         refreshPriority: 20,

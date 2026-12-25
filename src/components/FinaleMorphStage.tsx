@@ -50,44 +50,57 @@ export function FinaleMorphStage({ onBackToTop }: FinaleMorphStageProps) {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: wrapRef.current,
-          start: 'top top',
-          end: '+=240%',
-          pin: true,
-          scrub: 1.3,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          refreshPriority: 0,
-        },
+      const mm = gsap.matchMedia();
+
+      // Desktop: full 3D hinged vault doors
+      mm.add('(min-width: 768px)', () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: wrapRef.current,
+            start: 'top top',
+            end: '+=240%',
+            pin: true,
+            scrub: 1.3,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            refreshPriority: 0,
+          },
+        });
+
+        tl.fromTo(seamGlowRef.current, { opacity: 0.4, scaleX: 0.5 }, { opacity: 1, scaleX: 8, duration: 0.26 }, 0.04)
+          .to(seamGlowRef.current, { opacity: 0, duration: 0.28 }, 0.36)
+          .to(leftDoorRef.current, { rotateY: -112, xPercent: -106, duration: 0.66, ease: 'power3.inOut' }, 0.14)
+          .to(leftDoorRef.current, { opacity: 0, duration: 0.16 }, 0.66)
+          .to(rightDoorRef.current, { rotateY: 112, xPercent: 106, duration: 0.66, ease: 'power3.inOut' }, 0.14)
+          .to(rightDoorRef.current, { opacity: 0, duration: 0.16 }, 0.66)
+          .fromTo(revealRef.current, { scale: 0.74, z: -340, opacity: 0 }, { scale: 1, z: 0, opacity: 1, duration: 0.6, ease: 'power2.out' }, 0.24)
+          .to({}, { duration: 0.12 }, 0.88);
       });
 
-      // Seam plasma streak flares while closed REM | IT doors hold briefly at entry
-      tl.fromTo(seamGlowRef.current, { opacity: 0.4, scaleX: 0.5 }, { opacity: 1, scaleX: 8, duration: 0.26 }, 0.04)
-        .to(seamGlowRef.current, { opacity: 0, duration: 0.28 }, 0.36);
+      // Mobile: snappy sliding split curtain (no awkward portrait 3D hinge clipping)
+      mm.add('(max-width: 767px)', () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: wrapRef.current,
+            start: 'top top',
+            end: '+=130%',
+            pin: true,
+            scrub: 0.85,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            refreshPriority: 0,
+          },
+        });
 
-      // Slow, deliberate 3D hinged swing-open doors revealing REMEMBER IT. cleanly
-      tl.to(
-        leftDoorRef.current,
-        { rotateY: -112, xPercent: -106, duration: 0.66, ease: 'power3.inOut' },
-        0.14,
-      )
-        .to(leftDoorRef.current, { opacity: 0, duration: 0.16 }, 0.66)
-        .to(
-          rightDoorRef.current,
-          { rotateY: 112, xPercent: 106, duration: 0.66, ease: 'power3.inOut' },
-          0.14,
-        )
-        .to(rightDoorRef.current, { opacity: 0, duration: 0.16 }, 0.66);
+        tl.fromTo(seamGlowRef.current, { opacity: 0.35, scaleX: 0.5 }, { opacity: 1, scaleX: 4, duration: 0.2 }, 0.02)
+          .to(seamGlowRef.current, { opacity: 0, duration: 0.22 }, 0.28)
+          .to(leftDoorRef.current, { xPercent: -102, opacity: 0, duration: 0.55, ease: 'power3.inOut' }, 0.1)
+          .to(rightDoorRef.current, { xPercent: 102, opacity: 0, duration: 0.55, ease: 'power3.inOut' }, 0.1)
+          .fromTo(revealRef.current, { scale: 0.92, y: 24, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.45, ease: 'power2.out' }, 0.22)
+          .to({}, { duration: 0.12 }, 0.86);
+      });
 
-      // REMEMBER IT. rises gradually forward out of deep Z-space + settles cleanly
-      tl.fromTo(
-        revealRef.current,
-        { scale: 0.74, z: -340, opacity: 0 },
-        { scale: 1, z: 0, opacity: 1, duration: 0.6, ease: 'power2.out' },
-        0.24,
-      ).to({}, { duration: 0.12 }, 0.88);
+      return () => mm.revert();
     }, wrapRef);
     return () => ctx.revert();
   }, []);

@@ -87,154 +87,84 @@ export function HeroToManifestoMorph({
         );
       }
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          id: 'hero-morph',
-          trigger: wrap,
-          start: 'top top',
-          end: '+=430%',
-          pin: true,
-          scrub: 1.45,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          refreshPriority: 40,
-        },
+      const mm = gsap.matchMedia();
+
+      // Desktop: full cinematic 3D plunge & horizontal barrel-roll spread
+      mm.add('(min-width: 1024px)', () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            id: 'hero-morph',
+            trigger: wrap,
+            start: 'top top',
+            end: '+=430%',
+            pin: true,
+            scrub: 1.45,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            refreshPriority: 40,
+          },
+        });
+
+        tl.to(scrollCueRef.current, { opacity: 0, y: 12, duration: 0.14, ease: 'power1.out' }, 0)
+          .to(spotlightRef.current, { opacity: 0, duration: 0.24 }, 0.04)
+          .to(titleLeftRef.current, { xPercent: -46, z: -240, rotateY: 24, opacity: 0, duration: 0.28, ease: 'power2.in' }, 0)
+          .to(rearLeftRef.current, { x: -380, y: -140, z: -320, rotateY: -180, rotateX: 28, rotateZ: -44, opacity: 0, duration: 0.3, ease: 'power2.in' }, 0)
+          .to(rearRightRef.current, { x: 380, y: 120, z: -320, rotateY: 180, rotateX: -28, rotateZ: 46, opacity: 0, duration: 0.3, ease: 'power2.in' }, 0)
+          .to(heroHandWrapRef.current, { x: '-24vw', y: '0vh', duration: 0.32, ease: 'power2.inOut' }, 0.04)
+          .to(centerCardRef.current, { scale: 5.2, rotateY: 360, rotateX: 8, borderColor: '#FF2A85', duration: 0.42, ease: 'power3.inOut' }, 0.16)
+          .fromTo(flashRingRef.current, { scale: 0.18, opacity: 0, rotateX: 55 }, { scale: 2.8, opacity: 0.92, rotateX: 12, duration: 0.22, ease: 'power2.out' }, 0.32)
+          .to(flashRingRef.current, { scale: 4.3, opacity: 0, rotateX: 0, duration: 0.24, ease: 'power2.in' }, 0.48)
+          .to(heroLayerRef.current, { opacity: 0, duration: 0.16, pointerEvents: 'none' }, 0.5)
+          .fromTo(manifestoLayerRef.current, { clipPath: 'polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%)', opacity: 0, scale: 0.82, rotateX: 12, pointerEvents: 'none' }, { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', opacity: 1, scale: 1, rotateX: 0, pointerEvents: 'auto', duration: 0.3, ease: 'power3.out' }, 0.42);
+
+        if (dialRef.current) {
+          tl.fromTo(dialRef.current, { rotation: 0, opacity: 0.1 }, { rotation: 210, opacity: 0.58, duration: 0.56, ease: 'none' }, 0.44);
+        }
+        tl.fromTo(portraitCardRef.current, { scale: 0.6, rotateY: -180, rotateZ: -12, y: 60, opacity: 0 }, { scale: 1, rotateY: 0, rotateZ: 0, y: 0, opacity: 1, duration: 0.26, ease: 'back.out(1.2)' }, 0.56);
+        if (wordsWrapRef.current) {
+          const wEls = wordsWrapRef.current.querySelectorAll('.morph-word');
+          tl.fromTo(wEls, { opacity: 0.22 }, { opacity: 1, stagger: 0.008, duration: 0.28, ease: 'none' }, 0.64);
+        }
+        tl.to({}, { duration: 0.08 }, 0.94);
       });
 
-      // STAGE A (0.00 -> 0.28): Hero left column & rear J♠ / Q♣ separate smoothly into depth
-      tl.to(scrollCueRef.current, { opacity: 0, y: 12, duration: 0.14, ease: 'power1.out' }, 0)
-        .to(spotlightRef.current, { opacity: 0, duration: 0.24 }, 0.04)
-        .to(
-          titleLeftRef.current,
-          {
-            xPercent: -46,
-            z: -240,
-            rotateY: 24,
-            opacity: 0,
-            duration: 0.28,
-            ease: 'power2.in',
+      // Mobile / Tablet: crisp vertical card lift + centered flip reveal & shorter thumb runway
+      mm.add('(max-width: 1023px)', () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            id: 'hero-morph',
+            trigger: wrap,
+            start: 'top top',
+            end: '+=240%',
+            pin: true,
+            scrub: 0.9,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            refreshPriority: 40,
           },
-          0,
-        )
-        .to(
-          rearLeftRef.current,
-          {
-            x: -380,
-            y: -140,
-            z: -320,
-            rotateY: -180,
-            rotateX: 28,
-            rotateZ: -44,
-            opacity: 0,
-            duration: 0.3,
-            ease: 'power2.in',
-          },
-          0,
-        )
-        .to(
-          rearRightRef.current,
-          {
-            x: 380,
-            y: 120,
-            z: -320,
-            rotateY: 180,
-            rotateX: -28,
-            rotateZ: 46,
-            opacity: 0,
-            duration: 0.3,
-            ease: 'power2.in',
-          },
-          0,
-        );
+        });
 
-      // STAGE B (0.06 -> 0.56): Center A♠ drifts dead center, executes slow 360° flip, plunges toward camera
-      const isDesktop = window.innerWidth >= 1024;
-      tl.to(
-        heroHandWrapRef.current,
-        {
-          x: isDesktop ? '-24vw' : '0vw',
-          y: isDesktop ? '0vh' : '-8vh',
-          duration: 0.32,
-          ease: 'power2.inOut',
-        },
-        0.04,
-      ).to(
-        centerCardRef.current,
-        {
-          scale: 5.2,
-          rotateY: 360,
-          rotateX: 8,
-          borderColor: '#FF2A85',
-          duration: 0.42,
-          ease: 'power3.inOut',
-        },
-        0.16,
-      );
+        tl.to(scrollCueRef.current, { opacity: 0, y: 8, duration: 0.12 }, 0)
+          .to(titleLeftRef.current, { yPercent: -24, opacity: 0, duration: 0.26, ease: 'power2.in' }, 0)
+          .to(rearLeftRef.current, { x: -110, y: -60, scale: 0.72, opacity: 0, duration: 0.28, ease: 'power2.in' }, 0)
+          .to(rearRightRef.current, { x: 110, y: -60, scale: 0.72, opacity: 0, duration: 0.28, ease: 'power2.in' }, 0)
+          .to(heroHandWrapRef.current, { y: '-18vh', duration: 0.34, ease: 'power2.inOut' }, 0.06)
+          .to(centerCardRef.current, { scale: 2.35, rotateY: 180, borderColor: '#FF2A85', duration: 0.36, ease: 'power2.inOut' }, 0.16)
+          .to(heroLayerRef.current, { opacity: 0, duration: 0.14, pointerEvents: 'none' }, 0.44)
+          .fromTo(manifestoLayerRef.current, { clipPath: 'circle(0% at 50% 50%)', opacity: 0, y: 24, pointerEvents: 'none' }, { clipPath: 'circle(125% at 50% 50%)', opacity: 1, y: 0, pointerEvents: 'auto', duration: 0.32, ease: 'power3.out' }, 0.4);
 
-      // STAGE C (0.32 -> 0.60): Expanding 3D Shockwave Ring & Fade of Hero Layer
-      tl.fromTo(
-        flashRingRef.current,
-        { scale: 0.18, opacity: 0, rotateX: 55 },
-        { scale: 2.8, opacity: 0.92, rotateX: 12, duration: 0.22, ease: 'power2.out' },
-        0.32,
-      ).to(
-        flashRingRef.current,
-        { scale: 4.3, opacity: 0, rotateX: 0, duration: 0.24, ease: 'power2.in' },
-        0.48,
-      );
+        if (dialRef.current) {
+          tl.fromTo(dialRef.current, { rotation: 0, opacity: 0.1 }, { rotation: 110, opacity: 0.48, duration: 0.45, ease: 'none' }, 0.42);
+        }
+        tl.fromTo(portraitCardRef.current, { scale: 0.85, y: 30, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.26, ease: 'power2.out' }, 0.52);
+        if (wordsWrapRef.current) {
+          const wEls = wordsWrapRef.current.querySelectorAll('.morph-word');
+          tl.fromTo(wEls, { opacity: 0.26 }, { opacity: 1, stagger: 0.006, duration: 0.24, ease: 'none' }, 0.58);
+        }
+        tl.to({}, { duration: 0.08 }, 0.92);
+      });
 
-      tl.to(heroLayerRef.current, { opacity: 0, duration: 0.16, pointerEvents: 'none' }, 0.5);
-
-      // STAGE D (0.42 -> 0.72): Diamond Portal Morph + Rotating 60-Tick Brass Dial
-      tl.fromTo(
-        manifestoLayerRef.current,
-        {
-          clipPath: 'polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%)',
-          opacity: 0,
-          scale: 0.82,
-          rotateX: 12,
-          pointerEvents: 'none',
-        },
-        {
-          clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
-          opacity: 1,
-          scale: 1,
-          rotateX: 0,
-          pointerEvents: 'auto',
-          duration: 0.3,
-          ease: 'power3.out',
-        },
-        0.42,
-      );
-
-      if (dialRef.current) {
-        tl.fromTo(
-          dialRef.current,
-          { rotation: 0, opacity: 0.1 },
-          { rotation: 210, opacity: 0.58, duration: 0.56, ease: 'none' },
-          0.44,
-        );
-      }
-
-      // STAGE E (0.56 -> 0.80): K♠ Portrait Card deals out in 3D + holds gracefully
-      tl.fromTo(
-        portraitCardRef.current,
-        { scale: 0.6, rotateY: -180, rotateZ: -12, y: 60, opacity: 0 },
-        { scale: 1, rotateY: 0, rotateZ: 0, y: 0, opacity: 1, duration: 0.26, ease: 'back.out(1.2)' },
-        0.56,
-      );
-
-      // STAGE F (0.64 -> 0.94): Word-by-Word Manifesto Illumination + 0.06 reading dwell buffer
-      if (wordsWrapRef.current) {
-        const wEls = wordsWrapRef.current.querySelectorAll('.morph-word');
-        tl.fromTo(
-          wEls,
-          { opacity: 0.22 },
-          { opacity: 1, stagger: 0.008, duration: 0.28, ease: 'none' },
-          0.64,
-        );
-      }
-      tl.to({}, { duration: 0.08 }, 0.94);
+      return () => mm.revert();
     }, wrapRef);
 
     return () => ctx.revert();
