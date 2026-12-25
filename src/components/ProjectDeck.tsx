@@ -285,7 +285,7 @@ export function ProjectDeck({ selectedProject, onSelectProject, onScrollToY }: P
             </div>
             <MaskedHeading
               lines={['THE PROJECT DECK']}
-              className="font-display text-4xl font-extrabold uppercase leading-[0.9] tracking-[0.01em] text-[#F2EFE9] sm:text-5xl lg:text-6xl"
+              className="font-display text-3xl font-extrabold uppercase leading-[0.9] tracking-[0.01em] text-[#F2EFE9] sm:text-5xl lg:text-6xl"
             />
           </div>
 

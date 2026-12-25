@@ -177,7 +177,7 @@ export function ExperienceAndNotes() {
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => e.key === 'Enter' && setOpenIdx(isOpen ? '' : exp.index)}
-                className={`playing-card-shell hairline-reactive group relative overflow-hidden px-8 py-7 will-change-transform sm:px-14 ${
+                className={`playing-card-shell hairline-reactive group relative overflow-hidden px-5 py-6 will-change-transform sm:px-14 sm:py-7 ${
                   isOpen ? '!border-[#FF2A85]' : ''
                 }`}
                 style={{ transformStyle: 'preserve-3d' }}

@@ -80,12 +80,14 @@ export function DarkRoom() {
     };
 
     stage.addEventListener('pointermove', onMove, { passive: true });
+    stage.addEventListener('pointerdown', onMove, { passive: true });
     stage.addEventListener('pointerleave', onLeave);
     window.addEventListener('resize', onResize);
 
     return () => {
       window.clearTimeout(stillTimerRef.current);
       stage.removeEventListener('pointermove', onMove);
+      stage.removeEventListener('pointerdown', onMove);
       stage.removeEventListener('pointerleave', onLeave);
       window.removeEventListener('resize', onResize);
     };

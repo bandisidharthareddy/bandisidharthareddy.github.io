@@ -88,7 +88,7 @@ export function Navbar({ onNavigate, sfxEnabled, onToggleSfx }: NavbarProps) {
           onNavigate('hero');
         }}
         title="Scroll back to top"
-        className="group fixed left-5 top-5 z-[120] flex items-center gap-3 border border-[#C8A96A]/35 bg-[#0A080E]/75 px-3.5 py-2 backdrop-blur-xl transition-colors hover:border-[#FF2A85] sm:left-7 sm:top-6"
+        className="group fixed left-3 top-3 z-[120] flex items-center gap-2.5 border border-[#C8A96A]/35 bg-[#0A080E]/75 px-3 py-1.5 backdrop-blur-xl transition-colors hover:border-[#FF2A85] sm:left-7 sm:top-6 sm:gap-3 sm:px-3.5 sm:py-2"
         style={{ clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%)' }}
       >
         <span className="font-display text-lg font-extrabold leading-none text-[#F2EFE9]">
@@ -102,7 +102,7 @@ export function Navbar({ onNavigate, sfxEnabled, onToggleSfx }: NavbarProps) {
       </button>
 
       {/* Top-Right Section Telemetry & Audio Toggle */}
-      <div className="fixed right-5 top-5 z-[120] flex items-center gap-2 sm:right-7 sm:top-6">
+      <div className="fixed right-3 top-3 z-[120] flex items-center gap-2 sm:right-7 sm:top-6">
         <div
           className="hidden items-center gap-2.5 border border-[#C8A96A]/28 bg-[#0A080E]/75 px-3.5 py-2 font-mono-tech text-[10px] tracking-[0.16em] backdrop-blur-xl sm:flex"
           style={{ clipPath: 'polygon(8px 0, 100% 0, 100% 100%, 0 100%, 0 8px)' }}
@@ -143,7 +143,7 @@ export function Navbar({ onNavigate, sfxEnabled, onToggleSfx }: NavbarProps) {
                 kineticAudio.playCardFlick(0.95);
                 onNavigate(item.id);
               }}
-              className={`relative flex items-center gap-1.5 px-2.5 py-1.5 font-mono-tech text-[10px] uppercase tracking-[0.14em] transition-colors sm:px-3.5 ${
+              className={`relative flex items-center gap-1.5 px-3.5 py-2 font-mono-tech text-[11px] uppercase tracking-[0.14em] transition-colors sm:px-3.5 sm:py-1.5 sm:text-[10px] ${
                 isActive ? 'text-[#07050A] font-semibold' : 'text-[#DCD8D0]/82 hover:text-[#F2EFE9]'
               }`}
             >

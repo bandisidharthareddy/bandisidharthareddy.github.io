@@ -285,7 +285,7 @@ export function HeroToManifestoMorph({
           aria-hidden="true"
         />
 
-        <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-10 px-6 pb-12 sm:px-10 lg:grid-cols-12 lg:px-14">
+        <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-6 px-5 pb-16 pt-16 sm:gap-10 sm:px-10 sm:pb-12 sm:pt-0 lg:grid-cols-12 lg:px-14">
           <div ref={titleLeftRef} className="will-change-transform lg:col-span-7">
             <div className="mb-4 flex items-center gap-3 font-mono-tech text-[11px] uppercase tracking-[0.24em]">
               <span className="h-2 w-2 rotate-45 bg-[#FF2A85] shadow-[0_0_14px_#FF2A85]" />
@@ -295,7 +295,7 @@ export function HeroToManifestoMorph({
             </div>
 
             <h1
-              className={`font-display text-[clamp(3.8rem,9.2vw,8.2rem)] font-extrabold uppercase leading-[0.84] tracking-[-0.01em] text-[#F2EFE9] drop-shadow-[0_14px_45px_rgba(0,0,0,0.92)] transition-opacity duration-700 ${
+              className={`font-display text-[clamp(2.65rem,9.2vw,8.2rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.01em] text-[#F2EFE9] drop-shadow-[0_14px_45px_rgba(0,0,0,0.92)] transition-opacity duration-700 ${
                 preloaderDone ? 'opacity-100' : 'opacity-0'
               }`}
             >
@@ -304,7 +304,7 @@ export function HeroToManifestoMorph({
               <span className="block text-[#FF2A85]">REDDY</span>
             </h1>
 
-            <p className="mt-5 max-w-[50ch] text-base leading-[1.68] text-[#E6E2DA]/90 sm:text-[17px]">
+            <p className="mt-3.5 max-w-[50ch] text-sm leading-[1.6] text-[#E6E2DA]/90 sm:mt-5 sm:text-[17px] sm:leading-[1.68]">
               Engineering computer vision, explainable financial AI, and competitive robotics at VNR
               VJIET — turning noisy real-world signals into verifiable software.
             </p>
@@ -325,14 +325,14 @@ export function HeroToManifestoMorph({
             </div>
 
             {/* Two Clear Portfolio CTAs */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-4">
               <MagneticButton>
                 <button
                   onClick={() => {
                     kineticAudio.playCardFlick(1.1);
                     onDealClick();
                   }}
-                  className="gambit-btn-primary inline-flex items-center gap-2.5 px-8 py-3.5 font-mono-tech text-xs uppercase tracking-[0.18em]"
+                  className="gambit-btn-primary inline-flex items-center gap-2 px-5 py-3 font-mono-tech text-[11px] uppercase tracking-[0.16em] sm:gap-2.5 sm:px-8 sm:py-3.5 sm:text-xs sm:tracking-[0.18em]"
                 >
                   <span>View Projects</span>
                   <ArrowDownRight className="h-4 w-4" />
@@ -344,7 +344,7 @@ export function HeroToManifestoMorph({
                     kineticAudio.playCardFlick(0.95);
                     onContactClick();
                   }}
-                  className="gambit-btn-secondary inline-flex items-center gap-2.5 px-7 py-3.5 font-mono-tech text-xs uppercase tracking-[0.18em]"
+                  className="gambit-btn-secondary inline-flex items-center gap-2 px-5 py-3 font-mono-tech text-[11px] uppercase tracking-[0.16em] sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-xs sm:tracking-[0.18em]"
                 >
                   <Mail className="h-3.5 w-3.5" />
                   <span>Contact &amp; Profiles</span>
@@ -359,7 +359,7 @@ export function HeroToManifestoMorph({
             onPointerMove={handleHandMove}
             onPointerLeave={() => setTilt({ rx: 0, ry: 0, gx: 50, gy: 50 })}
             data-cursor="DRAG"
-            className="relative flex h-[400px] items-center justify-center will-change-transform sm:h-[460px] lg:col-span-5"
+            className="relative flex h-[265px] items-center justify-center will-change-transform sm:h-[440px] lg:col-span-5 lg:h-[460px]"
             style={{ perspective: '1600px', transformStyle: 'preserve-3d' }}
           >
             {/* Stage Floor Elliptical Contact Shadow */}
@@ -378,7 +378,7 @@ export function HeroToManifestoMorph({
               }}
             >
               <div
-                className="playing-card-shell h-[320px] w-[226px] overflow-hidden p-3 transition-transform duration-150 ease-out sm:h-[364px] sm:w-[258px]"
+                className="playing-card-shell h-[210px] w-[150px] overflow-hidden p-2 transition-transform duration-150 ease-out sm:h-[364px] sm:w-[258px] sm:p-3"
                 style={{
                   transform: `rotateX(${(tilt.rx * 0.85).toFixed(2)}deg) rotateY(${(tilt.ry * 0.85).toFixed(2)}deg)`,
                   transformStyle: 'preserve-3d',
@@ -400,7 +400,7 @@ export function HeroToManifestoMorph({
               }}
             >
               <div
-                className="playing-card-shell h-[320px] w-[226px] overflow-hidden p-7 transition-transform duration-150 ease-out sm:h-[364px] sm:w-[258px]"
+                className="playing-card-shell h-[210px] w-[150px] overflow-hidden p-4 transition-transform duration-150 ease-out sm:h-[364px] sm:w-[258px] sm:p-7"
                 style={{
                   transform: `rotateX(${(tilt.rx * 0.92).toFixed(2)}deg) rotateY(${(tilt.ry * 0.92).toFixed(2)}deg)`,
                   transformStyle: 'preserve-3d',
@@ -429,7 +429,7 @@ export function HeroToManifestoMorph({
                   onDealClick();
                 }}
                 title="Jump to Selected Projects Deck"
-                className="playing-card-shell group relative block h-[356px] w-[254px] overflow-hidden px-9 py-10 text-left transition-transform duration-150 ease-out sm:h-[404px] sm:w-[288px]"
+                className="playing-card-shell group relative block h-[240px] w-[172px] overflow-hidden px-5 py-6 text-left transition-transform duration-150 ease-out sm:h-[404px] sm:w-[288px] sm:px-9 sm:py-10"
                 style={{
                   transform: `rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg)`,
                   transformStyle: 'preserve-3d',
@@ -486,7 +486,7 @@ export function HeroToManifestoMorph({
             'radial-gradient(ellipse 65% 58% at 24% 52%, rgba(255,42,133,0.16), transparent 64%), radial-gradient(ellipse 52% 48% at 84% 26%, rgba(200,169,106,0.12), transparent 60%)',
         }}
       >
-        <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-10 px-6 pb-12 sm:px-10 lg:grid-cols-12 lg:px-14">
+        <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-6 px-5 pb-16 pt-16 sm:gap-10 sm:px-10 sm:pb-12 sm:pt-0 lg:grid-cols-12 lg:px-14">
           <div className="hidden flex-col gap-7 border-r border-[#C8A96A]/22 pr-6 font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#C8A96A] lg:col-span-2 lg:flex">
             <div>
               <div className="text-[#9A9690]">ACT</div>

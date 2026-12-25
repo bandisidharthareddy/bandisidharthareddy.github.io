@@ -119,22 +119,22 @@ export function FinaleMorphStage({ onBackToTop }: FinaleMorphStageProps) {
         </div>
 
         <h2
-          className="cursor-default select-none font-display text-[clamp(4.2rem,14vw,12rem)] font-extrabold uppercase leading-[0.84] text-transparent transition-colors duration-500 hover:text-[#FF2A85]"
+          className="cursor-default select-none font-display text-[clamp(2.9rem,14vw,12rem)] font-extrabold uppercase leading-[0.86] text-transparent transition-colors duration-500 hover:text-[#FF2A85]"
           style={{ WebkitTextStroke: '1.5px rgba(242, 239, 233, 0.9)' }}
         >
           REMEMBER IT.
         </h2>
 
-        <div className="mt-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <div className="flex flex-wrap items-center gap-4">
+        <div className="mt-8 flex flex-col justify-between gap-6 sm:mt-10 sm:gap-8 lg:flex-row lg:items-end">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <MagneticButton>
               <a
                 href={`mailto:${PROFILE.email}`}
                 data-cursor="DEAL"
-                className="gambit-btn-primary inline-flex items-center gap-3 px-8 py-4 font-mono-tech text-xs uppercase tracking-[0.16em]"
+                className="gambit-btn-primary inline-flex max-w-full items-center gap-2 px-5 py-3.5 font-mono-tech text-[10.5px] uppercase tracking-[0.12em] sm:gap-3 sm:px-8 sm:py-4 sm:text-xs sm:tracking-[0.16em]"
               >
-                <span>{PROFILE.email}</span>
-                <ArrowUpRight className="h-4 w-4" />
+                <span className="truncate">{PROFILE.email}</span>
+                <ArrowUpRight className="h-4 w-4 shrink-0" />
               </a>
             </MagneticButton>
             <MagneticButton>
@@ -176,11 +176,11 @@ export function FinaleMorphStage({ onBackToTop }: FinaleMorphStageProps) {
       {/* Left 3D Hinged Playing-Card Door */}
       <div
         ref={leftDoorRef}
-        className="playing-card-shell pointer-events-none absolute bottom-0 left-0 top-0 z-30 flex w-1/2 items-center justify-end !rounded-none border-r-2 !border-[#FF2A85]/60 pr-12 will-change-transform"
+        className="playing-card-shell pointer-events-none absolute bottom-0 left-0 top-0 z-30 flex w-1/2 items-center justify-end !rounded-none border-r-2 !border-[#FF2A85]/60 pr-4 will-change-transform sm:pr-12"
         style={{ transformOrigin: 'left center', backfaceVisibility: 'hidden' }}
       >
         <PlayingCardChrome rank="A" suit="♠" tone="magenta" watermark={false} />
-        <div className="-mt-10 font-display text-[8rem] font-extrabold text-[#F2EFE9]/14 sm:-mt-14 sm:text-[13rem]">
+        <div className="-mt-8 font-display text-[4.5rem] font-extrabold text-[#F2EFE9]/14 sm:-mt-14 sm:text-[13rem]">
           REM
         </div>
       </div>
@@ -188,11 +188,11 @@ export function FinaleMorphStage({ onBackToTop }: FinaleMorphStageProps) {
       {/* Right 3D Hinged Playing-Card Door */}
       <div
         ref={rightDoorRef}
-        className="playing-card-shell pointer-events-none absolute bottom-0 right-0 top-0 z-30 flex w-1/2 items-center justify-start !rounded-none border-l-2 !border-[#FF2A85]/60 pl-12 will-change-transform"
+        className="playing-card-shell pointer-events-none absolute bottom-0 right-0 top-0 z-30 flex w-1/2 items-center justify-start !rounded-none border-l-2 !border-[#FF2A85]/60 pl-4 will-change-transform sm:pl-12"
         style={{ transformOrigin: 'right center', backfaceVisibility: 'hidden' }}
       >
         <PlayingCardChrome rank="A" suit="♠" tone="brass" watermark={false} />
-        <div className="-mt-10 font-display text-[8rem] font-extrabold text-[#FF2A85]/24 sm:-mt-14 sm:text-[13rem]">
+        <div className="-mt-8 font-display text-[4.5rem] font-extrabold text-[#FF2A85]/24 sm:-mt-14 sm:text-[13rem]">
           IT.
         </div>
       </div>

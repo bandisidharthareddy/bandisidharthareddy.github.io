@@ -477,7 +477,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
       {/* Center Collector Lockup with Atmospheric Frosted Depth */}
       <div
         ref={cardLockupRef}
-        className="relative z-40 mx-4 flex max-w-2xl flex-col items-center border border-[#C8A96A]/24 bg-[#08050C]/55 px-8 py-11 text-center shadow-[0_32px_100px_rgba(0,0,0,0.85)] backdrop-blur-md will-change-transform sm:px-14 sm:py-14"
+        className="relative z-40 mx-3 flex max-w-2xl flex-col items-center border border-[#C8A96A]/24 bg-[#08050C]/55 px-5 py-9 text-center shadow-[0_32px_100px_rgba(0,0,0,0.85)] backdrop-blur-md will-change-transform sm:mx-4 sm:px-14 sm:py-14"
         style={{
           clipPath: 'polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px)',
         }}
@@ -489,7 +489,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
         </div>
 
         <h1
-          className="font-display text-[clamp(2.8rem,7.2vw,6.2rem)] font-extrabold uppercase leading-[0.86] tracking-[0.03em] text-[#F2EFE9]"
+          className="font-display text-[clamp(2.15rem,7.2vw,6.2rem)] font-extrabold uppercase leading-[0.88] tracking-[0.03em] text-[#F2EFE9]"
           style={{
             textShadow: '0 8px 34px rgba(0, 0, 0, 0.9), 0 0 28px rgba(255, 42, 133, 0.16)',
           }}
@@ -529,7 +529,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
           <button
             ref={enterBtnRef}
             onClick={() => triggerExit(true)}
-            className="gambit-btn-primary px-11 py-4 font-mono-tech text-xs font-bold uppercase tracking-[0.3em] shadow-[0_0_36px_rgba(255,42,133,0.48)]"
+            className="gambit-btn-primary px-8 py-3.5 font-mono-tech text-[11px] font-bold uppercase tracking-[0.26em] shadow-[0_0_36px_rgba(255,42,133,0.48)] sm:px-11 sm:py-4 sm:text-xs sm:tracking-[0.3em]"
           >
             <span>Open Portfolio</span>
           </button>
