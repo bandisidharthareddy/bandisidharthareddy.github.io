@@ -1,6 +1,5 @@
-import { useRef } from 'react';
-import type { ReactNode } from 'react';
-import gsap from 'gsap';
+import { useRef, type ReactNode } from 'react';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 interface MagneticButtonProps {
   children: ReactNode;
@@ -8,46 +7,43 @@ interface MagneticButtonProps {
   strength?: number;
 }
 
+/**
+ * Crisp Motion.dev spring magnetic wrapper (GPU transform only, subtle press feedback).
+ */
 export function MagneticButton({
   children,
   className = '',
-  strength = 0.28,
+  strength = 0.16,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const x = useSpring(rawX, { stiffness: 360, damping: 28, mass: 0.6 });
+  const y = useSpring(rawY, { stiffness: 360, damping: 28, mass: 0.6 });
 
-  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
+  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || !window.matchMedia('(pointer: fine)').matches) return;
     const rect = el.getBoundingClientRect();
-    const dx = e.clientX - (rect.left + rect.width / 2);
-    const dy = e.clientY - (rect.top + rect.height / 2);
-    gsap.to(el, {
-      x: dx * strength,
-      y: dy * strength,
-      duration: 0.28,
-      ease: 'power3.out',
-    });
+    rawX.set((e.clientX - (rect.left + rect.width / 2)) * strength);
+    rawY.set((e.clientY - (rect.top + rect.height / 2)) * strength);
   };
 
-  const onLeave = () => {
-    const el = ref.current;
-    if (!el) return;
-    gsap.to(el, {
-      x: 0,
-      y: 0,
-      duration: 0.65,
-      ease: 'elastic.out(1, 0.35)',
-    });
+  const handleLeave = () => {
+    rawX.set(0);
+    rawY.set(0);
   };
 
   return (
-    <div
+    <motion.div
       ref={ref}
-      onPointerMove={onMove}
-      onPointerLeave={onLeave}
-      className={`inline-block will-change-transform ${className}`}
+      onPointerMove={handleMove}
+      onPointerLeave={handleLeave}
+      style={{ x, y }}
+      whileTap={{ scale: 0.97 }}
+      className={`inline-block ${className}`}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }

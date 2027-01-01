@@ -1,8 +1,5 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
+import { motion } from 'framer-motion';
+import { EASE_OUT, VIEWPORT_ONCE } from '../lib/motion';
 
 interface MaskedHeadingProps {
   lines: string[];
@@ -19,57 +16,31 @@ export function MaskedHeading({
   immediate = false,
   delay = 0,
 }: MaskedHeadingProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-
-    const innerLines = el.querySelectorAll('.mask-line-inner');
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      gsap.set(innerLines, { yPercent: 0 });
-      return;
-    }
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        innerLines,
-        { yPercent: 112, rotate: 2 },
-        {
-          yPercent: 0,
-          rotate: 0,
-          duration: 1.25,
-          stagger: 0.1,
-          delay,
-          ease: 'expo.out',
-          ...(immediate
-            ? {}
-            : {
-                scrollTrigger: {
-                  trigger: el,
-                  start: 'top 86%',
-                  once: true,
-                },
-              }),
-        },
-      );
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, [immediate, delay]);
-
   const Tag = as;
 
   return (
-    <div ref={containerRef}>
-      <Tag className={className}>
-        {lines.map((line, i) => (
-          <span key={i} className="block overflow-hidden py-[0.04em]">
-            <span className="mask-line-inner block will-change-transform">{line}</span>
-          </span>
-        ))}
-      </Tag>
-    </div>
+    <Tag className={className}>
+      {lines.map((line, i) => (
+        <span key={line} className="block overflow-hidden py-[0.04em]">
+          <motion.span
+            className="block will-change-transform"
+            initial={{ y: '108%', opacity: 0.001 }}
+            {...(immediate
+              ? { animate: { y: '0%', opacity: 1 } }
+              : {
+                  whileInView: { y: '0%', opacity: 1 },
+                  viewport: VIEWPORT_ONCE,
+                })}
+            transition={{
+              duration: 0.65,
+              delay: delay + i * 0.07,
+              ease: EASE_OUT,
+            }}
+          >
+            {line}
+          </motion.span>
+        </span>
+      ))}
+    </Tag>
   );
 }
